@@ -29,7 +29,17 @@ def parse_response(response):
     
     # Извлекаем текст внутри кавычек и возвращаем результат
     matches = re.findall(r'"(.*?)"', saints)
-    return ' '.join(match.strip() for match in matches if match.strip())
+    result = ' '.join(match.strip() for match in matches if match.strip())
+
+    # Удаляем одиночную букву "ш" (артефакт парсинга)
+    result = re.sub(r'\bш\b', '', result, flags=re.IGNORECASE)
+
+    # Удаляем артефакт ". с "
+    result = result.replace('. с ', ' ').replace('. с', '')
+
+    result = re.sub(r'\s+', ' ', result).strip()
+
+    return result
 
 
 def get_saints(date):
