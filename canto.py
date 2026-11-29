@@ -115,5 +115,5 @@ if __name__ == "__main__":
     
     out_table_footer(out_file)
 
-    subprocess.run(['vim', 'table.html'])
+    subprocess.run(['nvim', 'table.html'])
 
